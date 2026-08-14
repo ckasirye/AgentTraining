@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import {
+  COMPANY_QUESTION,
   SECTIONS,
   SURVEY_FOOTER,
   SURVEY_NOTE,
@@ -11,11 +13,15 @@ import {
 } from "@/lib/survey-data";
 import { SectionCard } from "./SectionCard";
 import { ProgressBar } from "./ProgressBar";
+import { ChoicePills } from "./ChoicePills";
 
-const REQUIRED_IDS = SECTIONS.flatMap((section) => [
-  ...section.items.map((item) => item.id),
-  ...(section.choiceQuestion ? [section.choiceQuestion.id] : []),
-]);
+const REQUIRED_IDS = [
+  COMPANY_QUESTION.id,
+  ...SECTIONS.flatMap((section) => [
+    ...section.items.map((item) => item.id),
+    ...(section.choiceQuestion ? [section.choiceQuestion.id] : []),
+  ]),
+];
 
 export function SurveyForm() {
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -87,7 +93,17 @@ export function SurveyForm() {
       <ProgressBar answered={answeredCount} total={REQUIRED_IDS.length} />
 
       <form onSubmit={handleSubmit} className="mx-auto max-w-4xl px-4 pb-24 pt-8 sm:px-6">
-        <header className="overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 px-6 py-10 text-center shadow-xl sm:px-10 sm:py-14">
+        <header className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 px-6 py-10 text-center shadow-xl sm:px-10 sm:py-14">
+          <div className="absolute right-4 top-4 flex h-20 w-20 items-center justify-center rounded-2xl bg-white p-2 shadow-lg sm:right-6 sm:top-6 sm:h-28 sm:w-28">
+            <Image
+              src="/layout_set_logo.png"
+              alt="ICEA LION logo"
+              width={112}
+              height={112}
+              className="h-full w-full object-contain"
+              priority
+            />
+          </div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-300">
             Confidential employee feedback
           </p>
@@ -101,6 +117,26 @@ export function SurveyForm() {
         </div>
 
         <p className="mt-4 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{SURVEY_NOTE}</p>
+
+        <div
+          id={COMPANY_QUESTION.id}
+          className="mt-8 flex scroll-mt-24 flex-col items-center rounded-3xl border border-slate-200 border-t-4 border-t-slate-800 bg-white p-6 text-center shadow-sm dark:border-slate-800 dark:border-t-slate-300 dark:bg-slate-900/60 sm:p-8"
+        >
+          <h2 className="text-base font-semibold text-slate-800 dark:text-slate-200 sm:text-lg">
+            {COMPANY_QUESTION.text}
+          </h2>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{COMPANY_QUESTION.description}</p>
+          <div className="mt-4 flex justify-center">
+            <ChoicePills
+              name={COMPANY_QUESTION.id}
+              options={COMPANY_QUESTION.options}
+              value={answers[COMPANY_QUESTION.id]}
+              onChange={(value) => handleAnswer(COMPANY_QUESTION.id, value)}
+              accent="indigo"
+              hasError={errors.has(COMPANY_QUESTION.id)}
+            />
+          </div>
+        </div>
 
         <div className="mt-8 flex flex-col gap-8">
           {SECTIONS.map((section) => (

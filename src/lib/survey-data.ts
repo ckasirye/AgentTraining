@@ -93,6 +93,13 @@ export const SURVEY_NOTE =
   "Honest feedback will help management distinguish immediate concerns, practical improvements and longer-term initiatives. Individual responses should remain confidential.";
 export const SURVEY_FOOTER = "Confidential employee feedback • Results will be reported in aggregate";
 
+export const COMPANY_QUESTION = {
+  id: "company",
+  text: "Which company do you belong to?",
+  description: "Select the ICEA LION entity you are employed by.",
+  options: ["ILAM", "LIFE"],
+};
+
 export const SECTIONS: Section[] = [
   {
     id: "manager-effectiveness",
