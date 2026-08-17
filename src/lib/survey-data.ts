@@ -213,3 +213,11 @@ export const SECTIONS: Section[] = [
     },
   },
 ];
+
+export const REQUIRED_QUESTION_IDS: string[] = [
+  COMPANY_QUESTION.id,
+  ...SECTIONS.flatMap((section) => [
+    ...section.items.map((item) => item.id),
+    ...(section.choiceQuestion ? [section.choiceQuestion.id] : []),
+  ]),
+];
