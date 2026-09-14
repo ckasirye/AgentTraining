@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team Feedback Survey</title>
+  <meta name="description" content="Confidential and constructive team feedback survey.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Team feedback survey home">
+        <span class="brand-mark" aria-hidden="true">OL</span>
+        <span>Ordinary Life</span>
+      </a>
+      <div class="header-right">
+        <div class="icea-logo">
+          <img src="../public/layout_set_logo.png" alt="ICEA LION Insurance, Pensions, Investments">
+        </div>
+        <span class="confidential-label">Confidential feedback</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="intro" aria-labelledby="survey-title">
+      <div class="intro-copy">
+        <p class="eyebrow">Team feedback survey</p>
+        <h1 id="survey-title">Help shape the way we work.</h1>
+        <p class="intro-text">Your honest perspective helps us understand what is working well, what needs to change, and where we should focus next.</p>
+        <div class="intro-meta"><span>15 questions</span><span>About 5 minutes</span><span>Anonymous</span></div>
+      </div>
+      <div class="intro-art" aria-hidden="true"><span>01</span><span>LISTEN</span></div>
+    </section>
+
+    <div class="survey-layout">
+      <aside class="survey-aside">
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Your progress</span><strong id="progress-value">0%</strong></div>
+          <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+        </div>
+        <nav class="section-nav" aria-label="Survey sections">
+          <a class="active" href="#experience"><span>01</span> Your experience</a>
+          <a href="#future"><span>02</span> Looking ahead</a>
+          <a href="#contribute"><span>03</span> Contribute effectively</a>
+          <a href="#continue"><span>04</span> Keep doing</a>
+          <a href="#manager"><span>05</span> Your manager</a>
+          <a href="#culture"><span>06</span> Team culture</a>
+        </nav>
+      </aside>
+
+      <form id="survey-form" class="survey-form">
+        <section class="survey-section" id="experience" data-section="01">
+          <div class="section-heading"><span class="section-number">01</span><div><p class="eyebrow">Section A</p><h2>About your experience</h2></div></div>
+          <fieldset class="question" data-question>
+            <legend><span>01</span> How would you rate your overall experience working within the team?</legend>
+            <div class="option-grid five-columns">
+              <label class="option"><input type="radio" name="experience" value="Excellent" required><span>Excellent</span></label>
+              <label class="option"><input type="radio" name="experience" value="Very Good"><span>Very good</span></label>
+              <label class="option"><input type="radio" name="experience" value="Good"><span>Good</span></label>
+              <label class="option"><input type="radio" name="experience" value="Fair"><span>Fair</span></label>
+              <label class="option"><input type="radio" name="experience" value="Poor"><span>Poor</span></label>
+            </div>
+          </fieldset>
+          <div class="question" data-question><label for="value-most"><span>02</span> What do you value most about being part of this team?</label><textarea id="value-most" name="value-most" rows="4"></textarea></div>
+        </section>
+
+        <section class="survey-section" id="future" data-section="02">
+          <div class="section-heading"><span class="section-number">02</span><div><p class="eyebrow">Section B</p><h2>Looking ahead</h2></div></div>
+          <div class="question" data-question><label for="future-change"><span>03</span> What changes in our customers, business environment, processes or ways of working should we be paying more attention to?</label><textarea id="future-change" name="future-change" rows="5"></textarea></div>
+          <fieldset class="question" data-question><legend><span>04</span> How well do you feel the team is currently consulted before important decisions are made?</legend><div class="option-grid five-columns"><label class="option"><input type="radio" name="consulted" value="Very well" required><span>Very well</span></label><label class="option"><input type="radio" name="consulted" value="Well"><span>Well</span></label><label class="option"><input type="radio" name="consulted" value="Fairly well"><span>Fairly well</span></label><label class="option"><input type="radio" name="consulted" value="Not very well"><span>Not very well</span></label><label class="option"><input type="radio" name="consulted" value="Not at all"><span>Not at all</span></label></div></fieldset>
+        </section>
+
+        <section class="survey-section" id="contribute" data-section="03">
+          <div class="section-heading"><span class="section-number">03</span><div><p class="eyebrow">Section C</p><h2>Contribute effectively</h2></div></div>
+          <fieldset class="question" data-question><legend><span>05</span> How well do you feel your skills and ideas are utilised within the team?</legend><div class="option-grid five-columns"><label class="option"><input type="radio" name="skills" value="Very well" required><span>Very well</span></label><label class="option"><input type="radio" name="skills" value="Well"><span>Well</span></label><label class="option"><input type="radio" name="skills" value="Fairly well"><span>Fairly well</span></label><label class="option"><input type="radio" name="skills" value="Not very well"><span>Not very well</span></label><label class="option"><input type="radio" name="skills" value="Not at all"><span>Not at all</span></label></div></fieldset>
+          <div class="question" data-question><label for="support"><span>06</span> What support, resources, skills or training would enable you to contribute more effectively?</label><textarea id="support" name="support" rows="5"></textarea></div>
+        </section>
+
+        <section class="survey-section" id="continue" data-section="04">
+          <div class="section-heading"><span class="section-number">04</span><div><p class="eyebrow">Section D</p><h2>What should we continue doing?</h2></div></div>
+          <div class="question" data-question><label for="continue-doing"><span>07</span> If you could choose three things that the team must continue doing next year, what would they be?</label><textarea id="continue-doing" name="continue-doing" rows="5"></textarea></div>
+        </section>
+
+        <section class="survey-section" id="manager" data-section="05">
+          <div class="section-heading"><span class="section-number">05</span><div><p class="eyebrow">Section E</p><h2>Feedback on your manager</h2><p class="section-description">Your feedback will help your manager understand their strengths and identify opportunities for personal and leadership development.</p></div></div>
+          <fieldset class="question" data-question><legend><span>08</span> How well does your manager communicate expectations, priorities and important information?</legend><div class="option-grid five-columns"><label class="option"><input type="radio" name="communication" value="Very well" required><span>Very well</span></label><label class="option"><input type="radio" name="communication" value="Well"><span>Well</span></label><label class="option"><input type="radio" name="communication" value="Fairly well"><span>Fairly well</span></label><label class="option"><input type="radio" name="communication" value="Not very well"><span>Not very well</span></label><label class="option"><input type="radio" name="communication" value="Not at all"><span>Not at all</span></label></div></fieldset>
+          <fieldset class="question" data-question><legend><span>09</span> How comfortable do you feel approaching your manager with questions, concerns or ideas?</legend><div class="option-grid five-columns"><label class="option"><input type="radio" name="comfortable" value="Very comfortable" required><span>Very comfortable</span></label><label class="option"><input type="radio" name="comfortable" value="Comfortable"><span>Comfortable</span></label><label class="option"><input type="radio" name="comfortable" value="Neutral"><span>Neutral</span></label><label class="option"><input type="radio" name="comfortable" value="Uncomfortable"><span>Uncomfortable</span></label><label class="option"><input type="radio" name="comfortable" value="Very uncomfortable"><span>Very uncomfortable</span></label></div></fieldset>
+          <fieldset class="question" data-question><legend><span>10</span> How well does your manager listen, consider feedback and provide support and guidance to team members?</legend><div class="option-grid five-columns"><label class="option"><input type="radio" name="listening" value="Very well" required><span>Very well</span></label><label class="option"><input type="radio" name="listening" value="Well"><span>Well</span></label><label class="option"><input type="radio" name="listening" value="Fairly well"><span>Fairly well</span></label><label class="option"><input type="radio" name="listening" value="Not very well"><span>Not very well</span></label><label class="option"><input type="radio" name="listening" value="Not at all"><span>Not at all</span></label></div></fieldset>
+          <fieldset class="question" data-question><legend><span>11</span> How effectively does your manager recognize and appreciate good performance?</legend><div class="option-grid five-columns"><label class="option"><input type="radio" name="recognition" value="Very effectively" required><span>Very effectively</span></label><label class="option"><input type="radio" name="recognition" value="Effectively"><span>Effectively</span></label><label class="option"><input type="radio" name="recognition" value="Fairly effectively"><span>Fairly effectively</span></label><label class="option"><input type="radio" name="recognition" value="Not very effectively"><span>Not very effectively</span></label><label class="option"><input type="radio" name="recognition" value="Not at all"><span>Not at all</span></label></div></fieldset>
+          <div class="question" data-question><label for="manager-change"><span>12</span> What is one thing you would like your manager to START, STOP &amp; CONTINUE doing?</label><textarea id="manager-change" name="manager-change" rows="5"></textarea></div>
+        </section>
+
+        <section class="survey-section" id="culture" data-section="06">
+          <div class="section-heading"><span class="section-number">06</span><div><p class="eyebrow">Section F</p><h2>Team culture &amp; future direction</h2></div></div>
+          <fieldset class="question culture-question" data-question><legend><span>13</span> How would you describe the current level of trust, communication and teamwork within the team?</legend><div class="culture-table"><div></div><strong>Trust</strong><strong>Communication</strong><strong>Collaboration</strong><span class="scale-label">Very high</span><input type="radio" name="trust" value="Very high" required aria-label="Trust: Very high"><input type="radio" name="communication-level" value="Very high" required aria-label="Communication: Very high"><input type="radio" name="collaboration" value="Very high" required aria-label="Collaboration: Very high"><span class="scale-label">High</span><input type="radio" name="trust" value="High" aria-label="Trust: High"><input type="radio" name="communication-level" value="High" aria-label="Communication: High"><input type="radio" name="collaboration" value="High" aria-label="Collaboration: High"><span class="scale-label">Moderate</span><input type="radio" name="trust" value="Moderate" aria-label="Trust: Moderate"><input type="radio" name="communication-level" value="Moderate" aria-label="Communication: Moderate"><input type="radio" name="collaboration" value="Moderate" aria-label="Collaboration: Moderate"><span class="scale-label">Low</span><input type="radio" name="trust" value="Low" aria-label="Trust: Low"><input type="radio" name="communication-level" value="Low" aria-label="Communication: Low"><input type="radio" name="collaboration" value="Low" aria-label="Collaboration: Low"><span class="scale-label">Very low</span><input type="radio" name="trust" value="Very low" aria-label="Trust: Very low"><input type="radio" name="communication-level" value="Very low" aria-label="Communication: Very low"><input type="radio" name="collaboration" value="Very low" aria-label="Collaboration: Very low"></div></fieldset>
+          <div class="question" data-question><label for="leading"><span>14</span> If you were leading the team, what is the first thing you would change?</label><textarea id="leading" name="leading" rows="5"></textarea></div>
+          <div class="final-reflection question" data-question><p class="eyebrow">Final reflection</p><label for="success"><span>15</span> In one sentence, what would make next year a successful year for you?</label><textarea id="success" name="success" rows="4"></textarea></div>
+        </section>
+
+        <div class="form-footer"><p>Thank you for sharing your honest feedback.</p><button type="submit">Submit survey <span aria-hidden="true">↗</span></button></div>
+      </form>
+    </div>
+
+    <section id="success-message" class="success-message" hidden aria-live="polite"><span class="success-icon">✓</span><p class="eyebrow">Response received</p><h2>Thank you for your honesty.</h2><p>Your feedback has been recorded. It will help shape the way we work together.</p><button type="button" id="edit-response">Review response</button></section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
