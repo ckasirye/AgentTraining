@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MCTV Employee Pulse Survey",
-  description: "Confidential employee feedback survey covering manager effectiveness, capability, trust and voice.",
+  title: "Team Feedback Survey",
+  description: "Confidential and constructive team feedback survey.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,72 +1,69 @@
 "use server";
 
 import { neon } from "@neondatabase/serverless";
-import { COMPANY_QUESTION, LIKERT_OPTIONS, SECTIONS } from "@/lib/survey-data";
 
 const sql = neon(process.env.DATABASE_URL!);
 
-const LIKERT_VALUES = new Set<string>(LIKERT_OPTIONS.map((option) => option.value));
-
-export type SurveySubmission = {
-  company: string;
-  answers: Record<string, string>;
-  otherText: string;
-  freeText: Record<string, string>;
-};
-
 export type SubmitResult = { ok: true } | { ok: false; error: string };
 
-function validate(payload: SurveySubmission): string | null {
-  if (!COMPANY_QUESTION.options.includes(payload.company)) {
-    return "Please select the company you belong to.";
-  }
+export type TeamFeedbackSubmission = {
+  experience: string;
+  valueMost: string;
+  futureChange: string;
+  consulted: string;
+  skills: string;
+  support: string;
+  continueDoing: string;
+  communication: string;
+  comfortable: string;
+  listening: string;
+  recognition: string;
+  managerChange: string;
+  trust: string;
+  communicationLevel: string;
+  collaboration: string;
+  leading: string;
+  success: string;
+};
 
-  for (const section of SECTIONS) {
-    for (const item of section.items) {
-      if (!LIKERT_VALUES.has(payload.answers[item.id])) {
-        return `Missing or invalid response for question ${item.no || item.id}.`;
-      }
+const TEAM_FEEDBACK_REQUIRED_CHOICES: Record<string, string[]> = {
+  experience: ["Excellent", "Very Good", "Good", "Fair", "Poor"],
+  consulted: ["Very well", "Well", "Fairly well", "Not very well", "Not at all"],
+  skills: ["Very well", "Well", "Fairly well", "Not very well", "Not at all"],
+  communication: ["Very well", "Well", "Fairly well", "Not very well", "Not at all"],
+  comfortable: ["Very comfortable", "Comfortable", "Neutral", "Uncomfortable", "Very uncomfortable"],
+  listening: ["Very well", "Well", "Fairly well", "Not very well", "Not at all"],
+  recognition: ["Very effectively", "Effectively", "Fairly effectively", "Not very effectively", "Not at all"],
+  trust: ["Very high", "High", "Moderate", "Low", "Very low"],
+  communicationLevel: ["Very high", "High", "Moderate", "Low", "Very low"],
+  collaboration: ["Very high", "High", "Moderate", "Low", "Very low"],
+};
+
+export async function submitTeamFeedbackSurvey(payload: TeamFeedbackSubmission): Promise<SubmitResult> {
+  for (const [field, validValues] of Object.entries(TEAM_FEEDBACK_REQUIRED_CHOICES)) {
+    if (!validValues.includes(payload[field as keyof TeamFeedbackSubmission])) {
+      return { ok: false, error: "Please answer all required survey questions." };
     }
-    if (section.choiceQuestion) {
-      const cq = section.choiceQuestion;
-      const value = payload.answers[cq.id];
-      const validOptions = cq.allowOther ? [...cq.options, "Other"] : cq.options;
-      if (!value || !validOptions.includes(value)) {
-        return `Please answer question ${cq.no}.`;
-      }
-    }
   }
-
-  return null;
-}
-
-export async function submitPulseSurvey(payload: SurveySubmission): Promise<SubmitResult> {
-  const validationError = validate(payload);
-  if (validationError) {
-    return { ok: false, error: validationError };
-  }
-
-  const { company, answers, otherText, freeText } = payload;
 
   try {
     await sql`
-      INSERT INTO pulse_survey_responses (
-        company,
-        q1, q2, q2b, q2c, q3, q4, q5,
-        q6, q7, q8, q9, q10, q10_other,
-        q11, q12, q13, q14, q14b, q14c, q15,
-        q16, q17, q18, q19, q20
+      INSERT INTO team_feedback_responses (
+        experience, value_most, future_change, consulted, skills, support,
+        continue_doing, communication, comfortable, listening, recognition,
+        manager_change, trust, communication_level, collaboration, leading_change, success
       ) VALUES (
-        ${company},
-        ${answers.q1}, ${answers.q2}, ${answers.q2b}, ${answers.q2c}, ${answers.q3}, ${answers.q4}, ${answers.q5},
-        ${answers.q6}, ${answers.q7}, ${answers.q8}, ${answers.q9}, ${answers.q10}, ${answers.q10 === "Other" ? otherText || null : null},
-        ${answers.q11}, ${answers.q12}, ${answers.q13}, ${answers.q14}, ${answers.q14b}, ${answers.q14c}, ${freeText.q15 || null},
-        ${answers.q16}, ${answers.q17}, ${answers.q18}, ${answers.q19}, ${freeText.q20 || null}
+        ${payload.experience}, ${payload.valueMost}, ${payload.futureChange || null},
+        ${payload.consulted}, ${payload.skills}, ${payload.support || null},
+        ${payload.continueDoing || null}, ${payload.communication}, ${payload.comfortable},
+        ${payload.listening}, ${payload.recognition}, ${payload.managerChange || null},
+        ${payload.trust}, ${payload.communicationLevel}, ${payload.collaboration},
+        ${payload.leading || null}, ${payload.success || null}
       )
     `;
     return { ok: true };
   } catch (error) {
-    console.error("Failed to save pulse survey response", error);
+    console.error("Failed to save team feedback response", error);
     return { ok: false, error: "Something went wrong saving your response. Please try again." };
   }
 }
