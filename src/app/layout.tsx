@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Team Feedback Survey",
-  description: "Confidential and constructive team feedback survey.",
+  title: "Agent Training Needs Assessment",
+  description: "Share your skills development needs and help shape practical training for agents.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

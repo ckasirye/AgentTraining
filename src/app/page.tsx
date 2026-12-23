@@ -1,5 +1,5 @@
-import { TeamFeedbackSurvey } from "@/components/survey/TeamFeedbackSurvey";
+import { AgentTrainingNeedsSurvey } from "@/components/survey/AgentTrainingNeedsSurvey";
 
 export default function Home() {
-  return <TeamFeedbackSurvey />;
+  return <AgentTrainingNeedsSurvey />;
 }

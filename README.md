@@ -1,38 +1,26 @@
-# OrdinaryLifeform
+# Agent Training Needs Assessment
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+A responsive, anonymous survey for collecting agents' training priorities, confidence levels, preferred learning formats, and practical barriers. The Next.js app saves completed responses to PostgreSQL through Neon.
 
-## Getting Started
+## Run locally
 
-First, run the development server:
+1. Install the dependencies with `npm ci`.
+2. Create a `.env.local` file in the project root and set `DATABASE_URL` to your Neon PostgreSQL connection string.
+3. Run the SQL in [db/schema.sql](db/schema.sql) against that database. This creates the `agent_training_needs_responses` table and indexes; it does not delete the old team feedback table or its records.
+4. Start the development server with `npm run dev`, then open `http://localhost:3000`.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Run `npm run db:check` to verify that Next.js loads `DATABASE_URL`, the database is reachable, and the survey table exists. The check never prints the connection string.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Do not commit `.env.local` or expose the database connection string in client-side code.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Stored response fields
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Each completed submission is one row in `agent_training_needs_responses`. The table stores an optional broad role/team, time in role, confidence level, selected training topics, a specific skill gap, primary learning goal, preferred learning formats and delivery details, barriers, desired outcome, and optional comments. Multi-select answers are stored as PostgreSQL `jsonb` arrays. A submission timestamp is added automatically.
 
-## Learn More
+The form does not ask for a name or email. If you deploy this as a public form, consider adding rate limiting or bot protection appropriate to your hosting platform.
 
-To learn more about Next.js, take a look at the following resources:
+## Commands
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` — start the local development server
+- `npm run lint` — run ESLint
+- `npm run build` — create a production build
